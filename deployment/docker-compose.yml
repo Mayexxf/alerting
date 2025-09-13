@@ -1,0 +1,24 @@
+services:
+
+  api-atrucks:
+    build:
+      context: ../build/docker
+      target: dev
+      args:
+        - USER=${USER}
+        - UID=1000
+        - GID=1000
+    ports:
+      - "8443:8443"
+    volumes:
+      - ../:/home/${USER}
+    command: /bin/sh -c "air"
+    user: ${USER}
+    environment:
+      - USER=${USER}
+      - GOMAXPROCS=4
+    networks:
+      - sanador-net
+
+networks:
+  sanador-net:
